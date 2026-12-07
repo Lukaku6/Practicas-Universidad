@@ -1,0 +1,47 @@
+Instrucciones de ejecución:
+
+1. Ejecutar el programa
+    python3 interprete.py expendedora.txt
+
+
+2. Ejemplo de ejecución:
+    python interprete.py automata.txt
+
+   Cuando el programa lo solicite, escribir la cadena y pulsar Enter:
+    152ac22b
+
+   - Se pueden procesar tantas cadenas como se quiera, una por línea.
+   - Una línea vacía procesa la cadena vacía.
+   - Para terminar el programa, escribir: salir
+
+3. Ejemplo de salida:
+
+  Este es el programa intérprete de autómatas
+  Se procesará el archivo: automata.txt
+  Ya se ha procesado el automáta. Los datos son:
+  Estados: ['q00', 'q05', 'q10', 'q15', 'q20', 'q25', 'q30', 'q35', 'qaa', 'qbb', 'qcc', 'qdd']
+  Estados finales: ['q00', 'qaa', 'qbb', 'qcc', 'qdd']
+  Alfabeto: ['5', '1', '2', 'a', 'b', 'c', 'd']
+  Estado inicial: q00
+
+  Introduce cadenas para procesar (línea vacía = cadena vacía, 'salir' para terminar):
+  152ac22b
+  Inicio: ['q00']
+  1 -> ['q10']
+  5 -> ['q15']
+  2 -> ['q35']
+  a -> ['q30', 'qaa']
+  c -> ['q10', 'qcc']
+  2 -> ['q30']
+  2 -> ['q30']
+  b -> ['q20', 'qbb']
+  Cadena aceptada. La cadena introducida es válida para el autómata por terminar en un estado final.
+  salir
+
+4. Otros casos de salida:
+  - Símbolo que no pertenece al alfabeto (la cadena no se procesa):
+      Cadena no válida: símbolos fuera del alfabeto ['7']
+  - Cadena que termina sin ningún estado final:
+      Cadena no aceptada. La cadena introducida no termina en un estado final.
+  - Cadena en la que todas las ramas del autómata quedan sin transición:
+      Bloqueado: no hay ninguna transición posible. Cadena no aceptada.

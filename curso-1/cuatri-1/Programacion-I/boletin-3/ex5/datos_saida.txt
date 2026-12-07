@@ -1,0 +1,3 @@
+O máximo é: 6 
+O minimo é: 1 
+A media é: 3.500000 

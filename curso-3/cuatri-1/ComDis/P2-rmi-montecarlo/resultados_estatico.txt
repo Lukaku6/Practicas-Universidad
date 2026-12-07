@@ -1,0 +1,28 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\lukas\Desktop\P2_Corregida\P2_Estático\dist> java -cp P2.jar p2.Cliente 1
+Se ha iniciado el simulador de Montecarlo como cliente.
+Introduce el número de puntos que quieres generar para esta simulación de Montecarlo: 50000000
+El resultado de esta simulación de Montecarlo es de 0.74674236 tras haber utilizado 50000000 puntos
+Tiempo total de cálculo: 1.1446068 segundos
+Servidores utilizados: 1
+PS C:\Users\lukas\Desktop\P2_Corregida\P2_Estático\dist> java -cp P2.jar p2.Cliente 2
+Se ha iniciado el simulador de Montecarlo como cliente.
+Introduce el número de puntos que quieres generar para esta simulación de Montecarlo: 50000000
+El resultado de esta simulación de Montecarlo es de 0.74663916 tras haber utilizado 50000000 puntos
+Tiempo total de cálculo: 0.8339392 segundos
+Servidores utilizados: 2
+PS C:\Users\lukas\Desktop\P2_Corregida\P2_Estático\dist> java -cp P2.jar p2.Cliente 4
+Se ha iniciado el simulador de Montecarlo como cliente.
+Introduce el número de puntos que quieres generar para esta simulación de Montecarlo: 50000000
+El resultado de esta simulación de Montecarlo es de 0.74670336 tras haber utilizado 50000000 puntos
+Tiempo total de cálculo: 0.5339222 segundos
+Servidores utilizados: 4
+PS C:\Users\lukas\Desktop\P2_Corregida\P2_Estático\dist> java -cp P2.jar p2.Cliente 8
+Se ha iniciado el simulador de Montecarlo como cliente.
+Introduce el número de puntos que quieres generar para esta simulación de Montecarlo: 50000000
+El resultado de esta simulación de Montecarlo es de 0.74660496 tras haber utilizado 50000000 puntos
+Tiempo total de cálculo: 0.4336598 segundos
+Servidores utilizados: 8
+PS C:\Users\lukas\Desktop\P2_Corregida\P2_Estático\dist>

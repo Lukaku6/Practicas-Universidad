@@ -8,3 +8,4 @@ Programación de **sockets** en C sobre Linux.
 | `P2-sockets-tcp` | Cliente/servidor TCP y servidor que pasa a mayúsculas un fichero línea a línea (con informe) |
 | `P3-sockets-udp` | Emisor/receptor y cliente/servidor UDP (con informe) |
 | `P4-router` | Encaminamiento: busca en una tabla la interfaz de salida por prefijo más largo |
+| `ejercicios-entregables` | Ejercicios de teoría resueltos a mano (HTTP, cookies, checksum UDP, CIDR) |

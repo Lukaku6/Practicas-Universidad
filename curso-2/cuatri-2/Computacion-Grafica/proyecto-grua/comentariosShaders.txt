@@ -1,0 +1,176 @@
+===============================================================================================================
+   VERTEX:
+
+
+    vec3 Normal = mat3(transpose(inverse(Mmodel))) * aNormal;
+
+
+Basicamente consigue mantener la direccion de la normal tras escalar de forma no uniforme.
+
+Sin meternos demasiado profundo:
+
+la inversa corrige el escalado
+la traspuesta corrige la orientación
+
+de esta forma, logramos que la normal vuelva a ser perpendicular a la superficie
+
+==============================================================================================================
+
+    FRAGMENT:
+
+    recibe texturas, color, normal y FragPos
+
+    Evidentemente solo devuelve FragColor
+
+    Como uniforms, recibe el boleano de textura, el sampler2D de los colores de la textura y finalmente todos los uniforms de la funcion luz()
+
+    FragPos es un nombre de mierda pq aun no llegamos al 2D, seguimos trabajando sobre coordenadas 3D. nos dice la posicion en el mundo con x,y,z
+
+
+
+Normalizamos ourNormal pq puede que ya no mida uno tras las transformaciones
+
+Normalizamos viewPos - FragPos porque solo queremos conservar la direccion del vector entre la camara y dicho "vertice".
+
+
+
+    vec4 texColor = texture(ourTexture, TexCoord) consigue en coordenadas RGBA el color de dicha posicion de dicha textura (ourTexture es la imagen con la que estamos trabajando)
+
+ponemos dps el alpha test, si es casi transparente, no lo dibujes
+
+Finalmente elige el color, si el booleano de textura esta activo, usamos el texColor de hace dos lineas, sino el ourColor que le mandamos desde el vertex shader
+
+La luz ambiente la modelamos reduciendole x0.15 la intensidad de la luz que le mandamos (que es lightColor)  Ia, intensidad, Ka, coeficiente de reflexion. Como en las diapositivas
+
+Ia es lightColor
+
+
+=============================
+
+LUZ BASE:
+
+fd: Es el vector que va desde el foco hasta el punto que estamos pintando.
+
+dot(fd, luzDir): Compara la dirección del haz con la dirección hacia el fragmento. Nos devuelve el coseno del angulo que forma la luz y el fragmento
+
+usamos acos pq convierte el coseno a radianes
+usamos clam para evitar valores fuera del valor -1,1
+
+luzDir lo hemos pasado como uniform de la direccion GLOBAL que tiene dicha luz
+
+if (anguloBase < radians(35.0)): ¡Esta es la clave! Si el ángulo es menor a 35º el punto está dentro del cono de luz y se ilumina. Si es mayor, se queda a oscuras (solo con la luz ambiente)
+
+float diff = max(dot(norm, lightDir), 0.0);
+diffuseBase = diff * lightColor * 5.0;
+
+Usa el producto escalar (dot) entre la Normal de la cara y la dirección de la luz.Si la cara está a 90º de la luz, el valor es 1.0 (máximo brillo).El * 5.0 es un multiplicador de intensidad para que el foco se vea potente.
+
+El max del diff es para evitar luz negativa
+
+
+dentro de la LUZ ESPECULAR:
+
+vec3 reflectDir = reflect(-lightDir, norm); calcula el rebote de la luz en la superficie
+float spec = pow(max(dot(viewDir, reflectDir), 0.0), 128); primero determinamos si vemos el reflejo con  dot, y posteriormente controlamos el brillo de ese punto mediante pow (brillo muy concentrado)
+specularBase = 1.0 * spec * lightColor; simplemente lo aplicamos a la luz
+
+
+
+SI el fragmento está dentro del cono:
+    aplica luz difusa
+    aplica brillo especular
+SI NO:
+    no hay luz del foco
+
+
+fdB → dirección desde la luz hacia el fragmento
+luzBrazoDir → hacia donde apunta el foco
+
+
+====================================================
+
+LUZ BRAZO:
+
+es todo igual que antes con los focos, tras eliminar atenuacion
+
+//He eliminado unas lineas de codigos q implementaban atenuacion pq es una fumada
+
+
+
+
+
+
+#version 330 core
+
+in vec3 ourNormal;
+in vec3 FragPos;
+in vec3 ourColor;
+in vec2 TexCoord;
+
+out vec4 FragColor;
+
+uniform vec3 viewPos;
+uniform vec3 lightPos;
+uniform vec3 lightColor;
+uniform vec3 luzDir;
+uniform vec3 luzBrazoPos;
+uniform vec3 luzBrazoDir;
+uniform sampler2D ourTexture;
+uniform int usaTextura;
+
+void main()
+{
+    vec3 norm    = normalize(ourNormal);
+    vec3 viewDir = normalize(viewPos - FragPos);
+
+    // color base: textura o color del vertice
+    vec4 texColor = texture(ourTexture, TexCoord);
+    if (texColor.a < 0.1) discard;
+    vec3 baseColor = (usaTextura == 1) ? texColor.rgb : ourColor;
+
+    // ── AMBIENTE ──────────────────────────────────────────────────
+    vec3 ambient = 0.35 * lightColor;
+
+    // ── LUZ BASE (foco delantero) ─────────────────────────────────
+    vec3 diffuseBase  = vec3(0.0);
+    vec3 specularBase = vec3(0.0);
+
+    vec3 fd = normalize(FragPos - lightPos);
+    float anguloBase = acos(clamp(dot(fd, normalize(luzDir)), -1.0, 1.0));
+
+    if (anguloBase < radians(35.0))
+    {
+        vec3 lightDir = normalize(lightPos - FragPos);
+        float diff    = max(dot(norm, lightDir), 0.0);
+        diffuseBase   = diff * lightColor * 5.0;
+
+        vec3 reflectDir = reflect(-lightDir, norm);
+        float spec      = pow(max(dot(viewDir, reflectDir), 0.0), 128);
+        specularBase    = 1.0 * spec * lightColor;
+    }
+
+    // ── LUZ BRAZO (foco en la punta) ─────────────────────────────
+    vec3 diffuseBrazo  = vec3(0.0);
+    vec3 specularBrazo = vec3(0.0);
+
+    vec3 fdB = normalize(FragPos - luzBrazoPos);
+    float anguloBrazo = acos(clamp(dot(fdB, normalize(luzBrazoDir)), -1.0, 1.0));
+
+    if (anguloBrazo < radians(25.0))
+    {
+        float dist = length(luzBrazoPos - FragPos);
+      
+
+        vec3 lightDirB = normalize(luzBrazoPos - FragPos);
+        float diffB    = max(dot(norm, lightDirB), 0.0);
+        diffuseBrazo   = diffB * vec3(1.0, 0.95, 0.8);
+
+        vec3 reflectDirB = reflect(-lightDirB, norm);
+        float specB      = pow(max(dot(viewDir, reflectDirB), 0.0), 64);
+        specularBrazo    = 0.5 * specB * vec3(1.0, 0.95, 0.8);
+    }
+
+    // ── RESULTADO FINAL ───────────────────────────────────────────
+    vec3 result = (ambient + diffuseBase + specularBase + diffuseBrazo + specularBrazo) * baseColor;
+    FragColor   = vec4(result, 1.0);
+}

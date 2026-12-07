@@ -16,8 +16,6 @@ public class FachadaBD {
      */
 
     //Todos los metodos son delegaciones pq una fachada lo que hace es unificar, no implementar
-
-
     public FachadaBD(String nombreArchivoBD) {
         this.gestorBD = new GestorBD(nombreArchivoBD);
         this.gestorBD.inicializarBD();
@@ -25,14 +23,13 @@ public class FachadaBD {
         this.amistadDAO = new AmistadDAO(gestorBD);
     }
     
-    // =========================================================================
-    // MÉTODOS DE usuario (usuarioDAO)
-    // =========================================================================
 
-    //todos los metodos son delegaciones en  UsuarioDAO
+    //MÉTODOS DE USUARIO (usuarioDAO)
 
-    public void registrarUsuario(String nombreUsuario, String contrasena) {
-        usuarioDAO.registrar(nombreUsuario, contrasena);
+    //todos los metodos son delegaciones en UsuarioDAO
+
+    public boolean registrarUsuario(String nombreUsuario, String contrasena) {
+        return usuarioDAO.registrar(nombreUsuario, contrasena);
     }
 
     public boolean loginUsuario(String nombreUsuario, String contrasena) {
@@ -55,9 +52,7 @@ public class FachadaBD {
         usuarioDAO.resetearEstadosEnLinea();
     }
 
-    // =========================================================================
     // MÉTODOS DE AMISTAD (AmistadDAO)
-    // =========================================================================
 
     //todos los metodos son delegaciones en AmistadDAO
 

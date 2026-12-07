@@ -11,4 +11,4 @@ Prácticas de **OpenGL** (GLFW + GLAD + GLM) en C++.
 | `proyecto-sistema-solar` | Proyecto final (en pareja): sistema solar con órbitas, cámaras, iluminación y texturas |
 | `buscaminas-3d` | Buscaminas en 3D con iluminación, texturas y menús (en pareja, con memoria) |
 
-`primera-sesion` se compiló en Visual Studio; el resto en Linux con su `Makefile` (`make && ./app`), que espera en `include/` las bibliotecas de la asignatura (glad, glm, `BibliotecasCurso/`) y en `src/` `glad.c` y `esfera.h`. Ni las bibliotecas ni las texturas de los proyectos se incluyen.
+`primera-sesion` se compiló en Visual Studio; el resto en Linux con su `Makefile` (`make && ./app`), que espera en `include/` las bibliotecas de la asignatura (glad, glm, `BibliotecasCurso/`) y en `src/` `glad.c` y `esfera.h`. Las bibliotecas no se incluyen; las texturas de los proyectos sí.

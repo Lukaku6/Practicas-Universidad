@@ -8,7 +8,7 @@ public interface Cliente extends Remote {
 
     //CALLBACKS INVOCADOS POR EL SERVIDOR
 
-    //El servidor avisa de que un amigo se ha conectado (enLinea = true) o desconectado (enLinea = false). Sirve para mantener actualizada
+    //El servidor avisa de que un amigo se ha conectado (enLinea = true) o desconectado (enLinea = false). Sirve para mantener actualizado al cliente
     void notificarCambioEstadoAmigo(String nombreAmigo, boolean enLinea) throws RemoteException;
 
     //El servidor avisa de que el usuario indicado tiene una solicitud de amistad pendiente dirigida a este cliente.

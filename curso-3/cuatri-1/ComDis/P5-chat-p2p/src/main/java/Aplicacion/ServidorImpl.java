@@ -86,8 +86,7 @@ public class ServidorImpl extends UnicastRemoteObject implements Servidor {
 
     //delego en la fachada la accion de insertar un nuevo user en la BD
     public boolean registrar(String nombreUsuario, String contrasena) {
-        fBD.registrarUsuario(nombreUsuario, contrasena);
-        if (!fBD.loginUsuario(nombreUsuario, contrasena)) {
+        if (!fBD.registrarUsuario(nombreUsuario, contrasena) || !fBD.loginUsuario(nombreUsuario, contrasena)) {
             System.out.println("No se ha podido registrar el usuario.");
             return false;
         }else {

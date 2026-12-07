@@ -87,6 +87,10 @@ public class VPassword {
             lblEstado.setText("La nueva contraseña debe tener al menos " + MIN_CONTRASENA + " caracteres.");
             return;
         }
+        if (nueva.equals(actual)) {
+            lblEstado.setText("La nueva contraseña no puede ser igual a la actual.");
+            return;
+        }
         if (!nueva.equals(txtConfirmar.getText())) {
             lblEstado.setText("Las contraseñas nuevas no coinciden.");
             return;

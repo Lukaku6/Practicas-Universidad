@@ -10,4 +10,3 @@ Prácticas en **C** con `Makefile` (`make && ./ejecutable`).
 | `complejidad-algoritmos` | Código, tiempos de ejecución, gráficas T(n) e informe (P3) |
 | `P4-voraz-procesos` | Algoritmo voraz para ordenar procesos |
 | `TADs` | Ejercicios propios de pilas, colas y listas |
-| `arbol-expresiones` | TAD árbol binario y pilas para pasar una expresión infija a prefija y postfija |

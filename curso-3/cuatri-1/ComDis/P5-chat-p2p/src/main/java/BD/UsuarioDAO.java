@@ -25,7 +25,7 @@ public class UsuarioDAO {
     /**
      * 1. Registra un nuevo usuario usando la consulta 1 de Usuarios.
      */
-    public void registrar(String nombreUsuario, String contrasena) {
+    public boolean registrar(String nombreUsuario, String contrasena) {
         String sql = "INSERT INTO Usuarios (nombreUsuario, contraseña, enlinea) VALUES (?, ?, ?);";
 
         try (Connection conn = gestorBD.conectar();
@@ -34,7 +34,7 @@ public class UsuarioDAO {
             pstmt.setString(1, nombreUsuario);
             pstmt.setString(2, hashear(contrasena));
             pstmt.setInt(3, 1); // Por defecto en línea (1), cámbialo a 0 si entra desconectado
-            pstmt.executeUpdate();
+            return pstmt.executeUpdate() > 0;
 
         } catch (SQLException e) {
             if (e.getMessage() != null && e.getMessage().contains("SQLITE_CONSTRAINT_PRIMARYKEY")) {
@@ -42,6 +42,7 @@ public class UsuarioDAO {
             } else {
                 System.err.println("Error de base de datos: " + e.getMessage());
             }
+            return false;
         }
     }
 

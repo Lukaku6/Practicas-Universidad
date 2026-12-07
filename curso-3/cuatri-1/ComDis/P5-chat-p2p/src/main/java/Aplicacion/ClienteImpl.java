@@ -101,7 +101,8 @@ public class ClienteImpl extends UnicastRemoteObject implements Cliente {
     }
 
     @Override
-    public void actualizarSolicitudesPendientes(String nombreEmisor) throws RemoteException {
+    public void actualizarSolicitudesPendientes(String nombreEmisor) throws RemoteException { //esta funcion se ejecuta una vez por cada iteracion del bucle de la maquina servidor
+        //Es decir, no recibo toda la lista de notificaciones de una sola vez, sino de uno en uno.
         if (solicitudesPendientes.add(nombreEmisor)) { //pq no hemos limitado que alguien que ya es amigo pueda mandarte otra solicitud.
             anadirNotificacion(nombreEmisor + " te ha enviado una solicitud de amistad.");
             fachada.actualizarSolicitudesPendientes(nombreEmisor);
@@ -186,8 +187,10 @@ public class ClienteImpl extends UnicastRemoteObject implements Cliente {
 
     //Metodo para registrarse en el servidor.
     public boolean registrarse(String nombre, String contrasena) throws RemoteException {
-        servidor.registrar(nombre, contrasena);
         //Si el registro es correcto, se inicia sesión automáticamente. Si no, se devuelve false.
+        if (!servidor.registrar(nombre, contrasena)) {
+            return false;
+        }
         return iniciarSesion(nombre, contrasena);
     }
 

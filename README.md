@@ -18,7 +18,7 @@ curso-N/
 | 1 | [Programación I](curso-1/cuatri-1/Programacion-I) | Boletines 1–4 en C y prácticas GPT1–3 |
 | 1 | [Sistemas Digitais](curso-1/cuatri-1/Sistemas-Digitais) | Circuitos en Logisim |
 | 2 | [Estadística](curso-1/cuatri-2/Estadistica) | Prácticas 1–6 en R |
-| 2 | [Programación II](curso-1/cuatri-2/Programacion-II) | TADs en C (clave, listas, colas, pilas, árbol de expresiones), complejidad de algoritmos y algoritmo voraz |
+| 2 | [Programación II](curso-1/cuatri-2/Programacion-II) | TADs en C (clave, listas, colas, pilas), complejidad de algoritmos y algoritmo voraz |
 
 ### 2º curso
 | Cuatri | Asignatura | Contenido |

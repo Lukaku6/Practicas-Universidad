@@ -1,4 +1,4 @@
-# Árbol de expresiones
+# P2 — Árbol de expresiones
 
 Lee una expresión aritmética **infija**, construye su **árbol de expresión** con ayuda de una pila de operadores y otra de operandos, y la muestra en notación **prefija** (preorden) y **postfija** (postorden).
 
@@ -8,5 +8,5 @@ Lee una expresión aritmética **infija**, construye su **árbol de expresión**
 - `recorridos.c/.h`: recorridos pre/in/postorden
 
 ```bash
-gcc *.c -o expresion && ./expresion
+make && ./ejecutable
 ```

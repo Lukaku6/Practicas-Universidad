@@ -1,5 +1,7 @@
 import jakarta.jws.WebService;
-import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -69,6 +71,29 @@ public class Analizador_txt_Impl implements Analizador_txt {
         return contador;
     }
 
+    /**
+     * Método auxiliar: recorre el texto UNA sola vez y devuelve cuántas veces
+     * aparece cada palabra (limpia y en minúsculas, igual que en contarApariciones).
+     * Usamos LinkedHashMap para conservar el orden en que aparecen las palabras
+     * en el texto, así el resultado sale en un orden predecible.
+     */
+    private Map<String, Integer> contarTodas(String texto) {
+        Map<String, Integer> frecuencias = new LinkedHashMap<>();
+
+        String[] palabras = texto.toLowerCase().split("\\s+");
+
+        for (String p : palabras) {
+            p = p.replaceAll("[^a-zñáéíóúü]", "");
+
+            if (p.isEmpty()) {
+                continue; // saltamos tokens que quedaron vacíos tras limpiar
+            }
+
+            // si la palabra no estaba, empieza en 1; si estaba, suma 1
+            frecuencias.merge(p, 1, Integer::sum);
+        }
+        return frecuencias;
+    }
 
     @Override
     public String palabraMasUsada(String texto) {
@@ -77,29 +102,27 @@ public class Analizador_txt_Impl implements Analizador_txt {
             return "";
         }
 
-        String masUsada = "";
+        Map<String, Integer> frecuencias = contarTodas(texto);
+
+        List<String> masUsadas = new ArrayList<>();
         int maxApariciones = 0;
 
-        // Separamos el texto en palabras (mismo formato que en contarApariciones)
-        String[] palabras = texto.toLowerCase().split("\\s+");
-
-        for (String p : palabras) {
-            // Limpiamos la palabra igual que hacemos en contarApariciones
-            p = p.replaceAll("[^a-zñáéíóúü]", "");
-
-            if (p.isEmpty()) {
-                continue; // saltamos tokens que quedaron vacíos tras limpiar
-            }
-
-            int apariciones = contarApariciones(texto, p);
+        for (Map.Entry<String, Integer> e : frecuencias.entrySet()) {
+            int apariciones = e.getValue();
 
             if (apariciones > maxApariciones) {
+                // nuevo máximo: descartamos las que teníamos y empezamos de cero
                 maxApariciones = apariciones;
-                masUsada = p;
+                masUsadas.clear();
+                masUsadas.add(e.getKey());
+            } else if (apariciones == maxApariciones) {
+                // empate con el máximo actual: la añadimos también
+                masUsadas.add(e.getKey());
             }
         }
 
-        return masUsada;
+        // Si hay empate se devuelven todas separadas por comas, ej: "casa, perro"
+        return String.join(", ", masUsadas);
     }
 
     @Override
@@ -108,37 +131,29 @@ public class Analizador_txt_Impl implements Analizador_txt {
             return "";
         }
 
-        String menosUsada = "";
+        Map<String, Integer> frecuencias = contarTodas(texto);
+
+        List<String> menosUsadas = new ArrayList<>();
         int minApariciones = Integer.MAX_VALUE; //empezamos por el numero mas alto para asegurarnos de q el siguiente sea menor
 
-        //Otra alternativa habría sido establecer el mínimo como el número de apariciones de la primera palabra y luego seguir la ejecución
+        // OJO: aquí ya NO podemos cortar el bucle al encontrar una palabra con 1 aparición,
+        // porque puede haber más palabras que también aparezcan 1 vez y queremos todas.
 
-        // Separamos el texto en palabras (mismo formato que en contarApariciones)
-        String[] palabras = texto.toLowerCase().split("\\s+");
-
-        for (String p : palabras) {
-            // Limpiamos la palabra igual que hacemos en contarApariciones
-            p = p.replaceAll("[^a-zñáéíóúü]", "");
-
-            if (p.isEmpty()) {
-                continue; // saltamos tokens que quedaron vacíos tras limpiar
-            }
-
-            int apariciones = contarApariciones(texto, p);
+        for (Map.Entry<String, Integer> e : frecuencias.entrySet()) {
+            int apariciones = e.getValue();
 
             if (apariciones < minApariciones) {
+                // nuevo mínimo: descartamos las que teníamos y empezamos de cero
                 minApariciones = apariciones;
-                menosUsada = p;
-            }
-
-            // Optimización: ninguna palabra puede aparecer menos de 1 vez,
-            // así que en cuanto encontramos una con 1 aparición, terminamos
-            if (minApariciones == 1) {
-                break;
+                menosUsadas.clear();
+                menosUsadas.add(e.getKey());
+            } else if (apariciones == minApariciones) {
+                // empate con el mínimo actual: la añadimos también
+                menosUsadas.add(e.getKey());
             }
         }
 
-        return menosUsada;
+        return String.join(", ", menosUsadas);
     }
 
     @Override
@@ -146,9 +161,13 @@ public class Analizador_txt_Impl implements Analizador_txt {
 
         if (texto == null) return "";
         if (palabra == null || nueva == null) return texto;
-        // (?i) sirve para que no distinga mayúsculas/minúsculas
-        // \\b sirve para decir donde estan los límites de una palabra
-        return texto.replaceAll("(?i)\\b" + palabra + "\\b", nueva);
+
+        // (?i) -> no distingue mayúsculas/minúsculas
+        // (?U) -> modo Unicode: hace que \\b y (?i) entiendan letras con tilde y la ñ
+        // \\b  -> límite de palabra (para no reemplazar trozos dentro de otras palabras)
+        // Pattern.quote -> trata 'palabra' como texto literal aunque tenga símbolos como . ? +
+        // Matcher.quoteReplacement -> evita problemas si 'nueva' contiene $ o \
+        String regex = "(?iU)\\b" + Pattern.quote(palabra) + "\\b";
+        return texto.replaceAll(regex, Matcher.quoteReplacement(nueva));
     }
 }
-

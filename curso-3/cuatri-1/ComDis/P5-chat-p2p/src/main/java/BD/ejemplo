@@ -1,0 +1,14 @@
+login(){
+#Si logra iniciar sesión
+update Usuarios set enlinea = 1 where nombreUsuario = $1;
+ArrayList<UsuarioDTO> amigosOnline = obtenerAmigosOnline($1);
+for(UsuarioDTO amigo : amigosOnline){
+    amigo.enviarNotificacion(yo);
+}
+
+enviarNotificacionAmigos($1, "El usuario $1 ha iniciado sesión.");
+
+HashMap<UsuarioDTO, List<Mensaje>> mensajes = new HashMap<>();
+
+
+BD --> GestorBD, UsuarioDAO,

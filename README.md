@@ -33,9 +33,9 @@ curso-N/
 | Cuatri | Asignatura | Contenido |
 |---|---|---|
 | 1 | [ASR](curso-3/cuatri-1/ASR) | Scripts de Bash y Python para administración |
-| 1 | [Computación Distribuida](curso-3/cuatri-1/ComDis) | Multicast, RMI y SOAP en Java |
-| 1 | [Enxeñaría do Software](curso-3/cuatri-1/ENSO) | Planificación con ProjectLibre |
-| 1 | [Intelixencia Artificial](curso-3/cuatri-1/IA) | Búsqueda (Python) y sistemas expertos (CLIPS) |
-| 1 | [TALF](curso-3/cuatri-1/TALF) | Autómatas (JFLAP) e intérprete de autómatas |
+| 1 | [Computación Distribuida](curso-3/cuatri-1/ComDis) | Multicast, RMI, SOAP, publicación/suscripción (RMI y RabbitMQ), chat P2P y agentes JADE |
+| 1 | [Enxeñaría do Software](curso-3/cuatri-1/ENSO) | Planificación con ProjectLibre, Kanban y reuniones formales |
+| 1 | [Intelixencia Artificial](curso-3/cuatri-1/IA) | Búsqueda (Python), sistemas expertos (CLIPS) y aprendizaje automático (regresión, clustering, RNA) |
+| 1 | [TALF](curso-3/cuatri-1/TALF) | Autómatas (JFLAP), intérprete de autómatas, gramáticas y máquinas de Turing |
 
 > El repositorio se completa desde varios equipos (Windows, Debian y Ubuntu): cada uno añade las prácticas que tiene guardadas siguiendo esta misma estructura.

@@ -41,7 +41,7 @@ public class Cliente {
 
             // ?wsdl pide al servidor el XML que describe el servicio, en lugar de ejecutar una operación
             URL wsdlURL_Calc = new URL(enlaceCalc + "?wsdl");
-            QName qnameCalc = new QName("http://calculadora/", "Calculadora");
+            QName qnameCalc = new QName("http://calculadora/", "Calculadora"); //tienen q coincidir con el serviceName y targetNameSpace de las clases que implementan el codigo
 
             System.out.println("Introduce la URL del servicio de analizador de textos. Ejemplo: http://localhost:8080/miAnalizador");
             String enlaceAnalizador = sc.nextLine().trim();
@@ -50,10 +50,10 @@ public class Cliente {
             QName qnameText = new QName("http://analizadorTextos/", "AnalizadorTextos");
 
             Service servicioCalc = Service.create(wsdlURL_Calc, qnameCalc);
-            calculadora = servicioCalc.getPort(Calculadora.class);
+            calculadora = servicioCalc.getPort(Calculadora.class);//debemos usar la interfaz, no la clase que implementa
 
             Service servicioText = Service.create(wsdlURL_Analizador, qnameText);
-            analizador = servicioText.getPort(Analizador_txt.class);
+            analizador = servicioText.getPort(Analizador_txt.class); //debemos usar la interfaz, no la clase que implementa
 
             desplegarMenu();
 
